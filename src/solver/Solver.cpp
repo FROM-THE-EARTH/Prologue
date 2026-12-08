@@ -235,13 +235,15 @@ bool Solver::updateDetachment() {
 void Solver::updateAerodynamicParameters() {
     THIS_BODY.airSpeed_b = (THIS_BODY.velocity - m_windModel->wind()).rotated(THIS_BODY.quat.conjugated());
 
+    double Mach_num = THIS_BODY.airSpeed_b.length() / m_windModel->soundspeed();
+
 	double alpha =
 		abs(atan2(sqrt(THIS_BODY.airSpeed_b.y * THIS_BODY.airSpeed_b.y + THIS_BODY.airSpeed_b.z * THIS_BODY.airSpeed_b.z), (THIS_BODY.airSpeed_b.x)));
 
 	double beta = (THIS_BODY.airSpeed_b.length() <= 1e-6) ? 0 : atan2(THIS_BODY.airSpeed_b.z, THIS_BODY.airSpeed_b.y);
 
     THIS_BODY.aeroCoef =
-        THIS_BODY_SPEC.aeroCoefStorage.valuesIn(THIS_BODY.airSpeed_b.length(),
+        THIS_BODY_SPEC.aeroCoefStorage.valuesIn(Mach_num,
                                                 alpha,
                                                 THIS_BODY_SPEC.engine.didCombustion(THIS_BODY.elapsedTime));
 
