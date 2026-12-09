@@ -4,9 +4,9 @@
 
 ## Download
 
-Latest Update: 2026/8/19
+Latest Update: 2026/12/10
 
-Version: 1.11.1
+Version: 1.11.2
 
 [**Download**](https://github.com/FROM-THE-EARTH/Prologue/releases/latest)
 
