@@ -7,6 +7,7 @@ namespace StandardAtmosphere1976 {
         double temperature;         // [deg C]
         double pressure;            // [Pa]
         double density;             // [kg/m^3]
+        double soundspeed;          // [m/s]
     };
 
     constexpr double StandardSeaLevelPressure = 101325.0;     // [Pa]

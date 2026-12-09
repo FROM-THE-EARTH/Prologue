@@ -13,6 +13,7 @@ namespace StandardAtmosphere1976 {
         constexpr double MolarGasConstant = 8314.32;        // [J/(kmol K)]
         constexpr double SeaLevelMolarMass = 28.9644;       // [kg/kmol]
         constexpr double SpecificGasConstant = MolarGasConstant / SeaLevelMolarMass;
+        constexpr double HeatCapacityRatio = 1.400;          // [-]
         constexpr double CelsiusOffset = 273.15;
 
         struct Layer {
@@ -112,6 +113,7 @@ namespace StandardAtmosphere1976 {
             .temperature        = temperatureKelvin - CelsiusOffset,
             .pressure           = pressure,
             .density            = pressure / (SpecificGasConstant * temperatureKelvin),
+            .soundspeed         = sqrt(HeatCapacityRatio * SpecificGasConstant * temperatureKelvin),
         };
     }
 }

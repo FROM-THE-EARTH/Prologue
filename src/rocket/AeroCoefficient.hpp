@@ -1,5 +1,5 @@
 ﻿// ------------------------------------------------
-// 対気速度に対する係数の決定のためのクラス
+// マッハ数に対する係数の決定のためのクラス
 // ------------------------------------------------
 
 #pragma once
@@ -9,7 +9,7 @@
 
 namespace Internal {
     struct AeroCoefSpec {
-        double airspeed = 0;
+        double Mach_num = 0;
         double Cp       = 0;
         double Cp_a     = 0;
         double Cd_i     = 0;
@@ -37,7 +37,7 @@ public:
         return m_isTimeSeries;
     }
 
-    AeroCoefficient valuesIn(double airspeed, double attackAngle, bool combustionEnded) const;
+    AeroCoefficient valuesIn(double Mach_num, double attackAngle, bool combustionEnded) const;
 
     // initialize parameters by csv file
     void init(const std::string& filename);

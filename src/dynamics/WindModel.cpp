@@ -115,6 +115,7 @@ void WindModel::update(double height) {
     m_temperature = atmosphere.temperature;
     m_pressure    = atmosphere.pressure;
     m_airDensity  = atmosphere.density;
+    m_soundspeed  = atmosphere.soundspeed;
 
     switch (AppSetting::WindModel::type) {
     case WindModelType::Real:
