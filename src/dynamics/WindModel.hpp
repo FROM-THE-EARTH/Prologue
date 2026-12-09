@@ -21,6 +21,7 @@ class WindModel {
     double m_gravity            = 0.0;
     double m_pressure           = 0.0;
     double m_temperature        = 0.0;
+    double m_soundspeed         = 0.0;
     Vector3D m_wind;
 
 public:
@@ -57,6 +58,10 @@ public:
     // [°C]
     double temperature() const {
         return m_temperature;
+    }
+
+    double soundspeed() const {
+        return m_soundspeed;
     }
 
 private:
